@@ -1,0 +1,7 @@
+{
+  "bundle": "t002_insurance_histogram",
+  "source_file": "studioprogram.sas",
+  "source_blob_sha": "4cb91a02e56af58d26869c3bef7bd45a1cb78816",
+  "source_commit": "99a77edebe9bb46e1fc4fa9124c6df46fa29dac8",
+  "notes": "studioprogram.sas: DATA copy, PROC PRINT and PROC UNIVARIATE histogram unchanged; the CSV import and ODBC libname are replaced in autoexec.sas by a 40-row mock work.p1 and a local library."
+}

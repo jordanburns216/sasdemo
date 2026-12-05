@@ -1,0 +1,7 @@
+{
+  "bundle": "t001_readmissions_logistic",
+  "source_file": "democode.sas",
+  "source_blob_sha": "5a29ec254434bda75aa5d8d0031f59e47265bc04",
+  "source_commit": "99a77edebe9bb46e1fc4fa9124c6df46fa29dac8",
+  "notes": "democode.sas (main side of the committed merge markers): PROC SQL/CONTENTS/SGPLOT/LOGISTIC/FREQ unchanged; the XLSX libname is replaced in autoexec.sas by a 60-row mock sheet1 with the same column names."
+}

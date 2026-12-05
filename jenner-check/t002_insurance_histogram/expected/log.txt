@@ -1,0 +1,51 @@
+1          /* cap input rows for the captured run */
+2          options obs=100;
+NOTE: Option OBS changed to 100.
+3
+4          /* stand-ins for the CSV import and the ODBC library in the original */
+5          libname odbclib '.';
+NOTE: Library ODBCLIB assigned path=..
+6          data work.p1;
+7            input age sex :$6. bmi children smoker :$3. charges;
+8            datalines;
+49         ;
+50         run;
+NOTE: DATA WORK.P1
+
+NOTE: Processing inline DATALINES (40 lines)
+
+NOTE: The data set WORK.P1 has 40 observations and 6 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+51
+52         data odbclib.insurance;
+53         set work.p1;
+54         run;
+NOTE: DATA ODBCLIB.INSURANCE
+
+
+NOTE: There were 40 observations read from the data set WORK.P1.
+NOTE: The data set ODBCLIB.INSURANCE has 40 observations and 6 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+55
+56         proc print data=odbclib.insurance;
+57         run;
+NOTE: PROC PRINT data=ODBCLIB.INSURANCE
+
+
+NOTE: There were 40 observations read from the data set ODBCLIB.INSURANCE.
+NOTE: PROC PRINT elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+58
+59         /* Exploring Data */
+60         proc univariate data=ODBCLIB.INSURANCE;
+61         	ods select Histogram;
+62         	var charges;
+63         	histogram charges;
+64         run;
+NOTE: PROC UNIVARIATE
+NOTE: ODS plot written: ./ods_output/univariate_histogram_charges.svg

@@ -1,0 +1,74 @@
+1          /* cap input rows for the captured run */
+2          options obs=100;
+NOTE: Option OBS changed to 100.
+3
+4          /* stand-in for the sheet the original reads from readmissions_working.xlsx */
+5          options validvarname=any;
+NOTE: Option VALIDVARNAME changed to ANY.
+6          libname readmit '.';
+NOTE: Library READMIT assigned path=..
+7          data readmit.sheet1;
+8            input 'dv readmit flag'n 'Length of Stay'n 'Prior IP Admits'n 'Chronic Conditions Number'n 'Patient Age'n 'Patient Gender'n :$1. 'Urban Class'n :$8. 'Repeat Care Gap Offenders'n bmi;
+9            datalines;
+70         ;
+71         run;
+NOTE: DATA READMIT.SHEET1
+
+NOTE: Processing inline DATALINES (60 lines)
+
+NOTE: The data set READMIT.SHEET1 has 60 observations and 9 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+72
+73         proc sql;
+74         create table readmit.readmissions as select * from readmit.sheet1;
+75         run;
+NOTE: PROC SQL 
+
+NOTE: Table READMIT.READMISSIONS created, with 60 rows and 9 columns.
+NOTE: PROC SQL statement used.
+76
+77         proc contents data=readmit.readmissions;
+78         run;
+NOTE: PROC CONTENTS data=READMIT.READMISSIONS
+
+79
+80
+81         title "Readmissions by Gender";
+82         proc sgplot data=readmit.readmissions pctlevel=group;
+83         vbar 'dv readmit flag'n / group='Patient Gender'n;
+84         run;
+NOTE: PROC SGPLOT data=READMIT.READMISSIONS
+
+NOTE: PROC SGPLOT output written to: ./ods_output/sgplot.svg
+85
+86         /*proc sort data=readmit.readmissions out=train_sorted;
+87         by 'dv readmit flag'n;
+88         run;
+89         proc surveyselect data=train_sorted out=train_survey outall
+90         samprate= 0.7 seed=2021;
+91         strata 'dv readmit flag'n;
+92         run;
+93
+94         proc freq data=train_survey;
+95         tables Selected*'dv readmit flag'n;
+96         run;*/
+97
+98         proc logistic data=readmit.readmissions;
+99         class 'Patient Gender'n 'Urban Class'n 'Repeat Care Gap Offenders'n;
+100        model 'dv readmit flag'n (event='1')= 'Length of Stay'n 'Prior IP Admits'n 'Chronic Conditions Number'n 'Patient Age'n 'Patient Gender'n 'Urban Class'n 'Repeat Care Gap Offenders'n 'bmi'n/
+101        selection = stepwise expb stb lackfit;
+102        output out=m3 p=prob xbeta=logit;
+103        run;
+NOTE: PROC LOGISTIC data=READMIT.READMISSIONS
+
+NOTE: Output dataset WORK.M3 written with 60 observations.
+104
+105
+106
+107        proc freq data=readmit.readmissions;
+108        table 'dv readmit flag'n;
+109        run;
+NOTE: PROC FREQ
+NOTE: PROC FREQ statement used.

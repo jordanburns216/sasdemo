@@ -1,0 +1,19 @@
+{
+  "_captured_at": "2026-12-05T06:00:10.757652Z",
+  "_captured_run_id": "r_ce0d254b4993450189840f9427b4eb64",
+  "status": "ok",
+  "exit_code": 0,
+  "log_contains": [
+    "NOTE: Table READMIT.READMISSIONS created, with 60 rows and 9 columns.",
+    "NOTE: Output dataset WORK.M3 written with 60 observations.",
+    "NOTE: PROC LOGISTIC data=READMIT.READMISSIONS"
+  ],
+  "log_does_not_contain": [
+    "ERROR:",
+    "[JENNER-ERROR"
+  ],
+  "diagnostics": {
+    "parse_warnings": [],
+    "runtime_warnings": []
+  }
+}
